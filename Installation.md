@@ -98,8 +98,8 @@ You will need to modify your Laravel user model. Normally located in `app/User.p
 Open the file, add after the namespace:
 
 ```php
-use Kyon147\ShopifyApp\Contracts\ShopModel as IShopModel;
-use Kyon147\ShopifyApp\Traits\ShopModel;
+use Osiset\ShopifyApp\Contracts\ShopModel as IShopModel;
+use Osiset\ShopifyApp\Traits\ShopModel;
 ```
 
 Next, modify the class line to become:
@@ -123,8 +123,8 @@ namespace App;
 
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Kyon147\ShopifyApp\Contracts\ShopModel as IShopModel;
-use Kyon147\ShopifyApp\Traits\ShopModel;
+use Osiset\ShopifyApp\Contracts\ShopModel as IShopModel;
+use Osiset\ShopifyApp\Traits\ShopModel;
 
 class User extends Authenticatable implements IShopModel
 {
