@@ -4,7 +4,7 @@
 
 First off, the best way is to use Composer to grab the code:
 
-`composer require osiset/laravel-shopify`
+`composer require kyon147/laravel-shopify`
 
 **Note:** You must install a laravel project first. [Learn how to install Laravel with the official documentation.](https://laravel.com/docs/8.x/installation)
 
@@ -98,8 +98,8 @@ You will need to modify your Laravel user model. Normally located in `app/User.p
 Open the file, add after the namespace:
 
 ```php
-use Osiset\ShopifyApp\Contracts\ShopModel as IShopModel;
-use Osiset\ShopifyApp\Traits\ShopModel;
+use Kyon147\ShopifyApp\Contracts\ShopModel as IShopModel;
+use Kyon147\ShopifyApp\Traits\ShopModel;
 ```
 
 Next, modify the class line to become:
@@ -123,8 +123,8 @@ namespace App;
 
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Osiset\ShopifyApp\Contracts\ShopModel as IShopModel;
-use Osiset\ShopifyApp\Traits\ShopModel;
+use Kyon147\ShopifyApp\Contracts\ShopModel as IShopModel;
+use Kyon147\ShopifyApp\Traits\ShopModel;
 
 class User extends Authenticatable implements IShopModel
 {
@@ -157,11 +157,11 @@ class User extends Authenticatable implements IShopModel
 
 *Recommendations*
 
-By default Laravel uses the `sync` driver to process jobs. These jobs run immediately and synchronously (blocking).
+By default, Laravel uses the `sync` driver to process jobs. These jobs run immediately and synchronously (blocking).
 
 This package uses jobs to install webhooks, scripttags, and an option after-install hook if any are defined in the configuration. If you do not have any after-install hooks, scripttags, or webhooks to install on the shop, you may skip this section.
 
-If you do however, you can leave the `sync` driver as default. But, it may impact load times for the customer accessing the app. Its recommended to setup Redis or database as your default driver in `config/queue.php` so jobs can run in the background and not affect the frontend performance. See [Laravel's docs on setting up queue drivers](https://laravel.com/docs/7.x/queues).
+If you do however, you can leave the `sync` driver as default. But, it may impact load times for the customer accessing the app. It's recommended to set up Redis or database as your default driver in `config/queue.php` so jobs can run in the background and not affect the frontend performance. See [Laravel's docs on setting up queue drivers](https://laravel.com/docs/7.x/queues).
 
 For more information on creating webhooks, see [[Creating Webhooks]] of this wiki or [[After Authentication Job]].
 
