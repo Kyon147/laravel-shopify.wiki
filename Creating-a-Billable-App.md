@@ -1,7 +1,5 @@
 # Introduction
 
-![](https://user-images.githubusercontent.com/2420282/35354657-49c5a81a-0125-11e8-95bb-edd378b40e88.png)
-
 First of all, its best to read up on Shopify's [documentation](https://help.shopify.com/api/charging-for-your-app) to get to know how it works internally.
 
 To enable billing on your app, there is configuration already in `config/shopify-app.php` which is based on environment variables. Using these variables, here is what you need to setup.
@@ -15,6 +13,15 @@ To enable billing on your app, there is configuration already in `config/shopify
 + [Usage Charges](#usage-charges)
 + [Billable Middleware](#billable-middleware)
 + [Declined charge handling](#declined-charges)
+
+## SPA Mode
+`If you have SHOPIFY_FRONTEND_ENGINE="REACT"` enabled then you cannot use the "Billable" middleware. 
+
+This is because "SPA mode" overrides the authentication process to allow you to managed the JWT token yourself. The caveat is that the "user" is not logged into the Laravel auth manager.
+
+The solution is to manage the billing yourself within the SPA app. 
+
+You can still use the bulling routes as usual to push your customers from your SPA app to the billing accept screens etc using `/billing/{plain_id]` etc but remember to pass the  `shop` and `host` param so that you can be returned correctly. 
 
 ## Options / Setup
 
