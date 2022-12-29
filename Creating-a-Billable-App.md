@@ -14,7 +14,7 @@ To enable billing on your app, there is configuration already in `config/shopify
 + [Billable Middleware](#billable-middleware)
 + [Declined charge handling](#declined-charges)
 
-## SPA Mode
+## SPA Mode (Important please read)
 `If you have SHOPIFY_FRONTEND_ENGINE="REACT"` enabled then you cannot use the "Billable" middleware. 
 
 This is because "SPA mode" overrides the authentication process to allow you to managed the JWT token yourself. The caveat is that the "user" is not logged into the Laravel auth manager.
