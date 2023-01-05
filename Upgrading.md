@@ -5,6 +5,12 @@ This update removes the `shopOrigin` from the AppBridge init - so if you are usi
 
 Also support for PHP 7.2 is no longer included.
 
+Billing routes have been updated to pass along the host param, so you might need to update your links on BLADE templates like so
+
+`<a href="{{ route('billing', ['plan' => 2, 'shop' => Auth::user()->name, 'host' => app('request')->input('host')]) }}">Upgrade</a>`
+
+This will get the host param if it exists in the url and passes it through to billing so that it comes back on the return url.
+
 ## v17.2.0 => 17.3.0
 
 You will need to add this to your config.
