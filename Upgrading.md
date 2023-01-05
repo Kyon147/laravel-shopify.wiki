@@ -1,5 +1,10 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v17.3.0 => 17.4.0
+This update removes the `shopOrigin` from the AppBridge init - so if you are using this anywhere else in the code you will need to update to `host` now.
+
+Also support for PHP 7.2 is no longer included.
+
 ## v17.2.0 => 17.3.0
 
 You will need to add this to your config.
