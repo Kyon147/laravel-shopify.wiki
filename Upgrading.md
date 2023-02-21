@@ -3,7 +3,7 @@
 ## 17.4.4
 You can now use the Token Route helper, it will pass the host along if it exists.
 
-<a href="{{ URL::tokenRoute('new-page', ['foo' => 'bar']) }}">New page</a>
+`<a href="{{ URL::tokenRoute('new-page', ['foo' => 'bar']) }}">New page</a>`
 
 ## v17.3.0 => 17.4.0
 This update removes the `shopOrigin` from the AppBridge init - so if you are using this anywhere else in the code you will need to update to `host` now.
