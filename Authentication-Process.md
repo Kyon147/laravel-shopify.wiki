@@ -46,6 +46,15 @@ In controller, (example for `tokenRedirect`): `return Redirect::tokenRedirect('o
 
 With these helpers, they will first redirect you to the `/authenticate/token` page to get a new Shopify session token, then redirect you to the destination route.
 
+#### Host Param
+
+The `host` param is required from Shopify and has to be passed along to every request i.e. every page change otherwise your app will stop working.
+
+The easiest way is to use the `tokenRoute` helper that will pass along the `host` param if it exists. This is important to note, it will only pass along the host when it is currently on the page. So if you forget to pass it along, i.e. not using the `tokenRoute` all the way through then it won't be able to pass it along.
+
+<a href="{{ URL::tokenRoute('new-page', ['foo' => 'bar']) }}">New page</a>
+
+
 #### Forms
 
 You can use a Blade directive `@sessionToken` inside your forms to add a hidden input that will contain the up-to-date Shopify session token (refreshed every two seconds).
