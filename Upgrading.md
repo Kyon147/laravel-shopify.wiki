@@ -8,9 +8,6 @@
 
 Please check the upgrade guides on Laravel to see what other dependancies you need to update.
 
-PHP 7.3 is the minimum requirement for the package in this version.
-
-
 ## v17.4.4 => v17.5.0
 
 PHP 7.3 is the minimum requirement for the package in this version.
