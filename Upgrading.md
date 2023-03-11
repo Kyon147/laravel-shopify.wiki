@@ -3,6 +3,7 @@
 ## v17.x.x => v18.0.0
 
 `PHP8.0` is now the minimum requirement for the package on Laravel 8/9
+
 `PHP8.1` is now the minimum requirement for the package on Laravel 10
 
 Please check the upgrade guides on Laravel to see what other dependancies you need to update.
