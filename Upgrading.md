@@ -1,6 +1,6 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
-## v17.4.4 =. v17.5.0
+## v17.4.4 => v17.5.0
 
 PHP 7.3 is the minimum requirement for the package in this version.
 
