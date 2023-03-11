@@ -1,5 +1,9 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v17.4.4 =. v17.5.0
+
+PHP 7.3 is the minimum requirement for the package in this version.
+
 ## 17.4.4
 You can now use the Token Route helper, it will pass the host along if it exists.
 
