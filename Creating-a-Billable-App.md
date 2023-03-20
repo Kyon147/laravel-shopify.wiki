@@ -115,8 +115,13 @@ You can check a shop's freemium status via: `$shop->isFreemium()`.
 
 Shopify internally handles cancelling the previous plan. You simply need to direct the shop to the billing screen to accept the new charge.
 
+````html
+<a href="{{ URL::tokenRoute('new-page', ['plan' => 1, 'shop' => Auth::user()->name ]) }}">Move to plan 1</a>
+````
+The easiest way is to use the tokenRoute method, as this will try and pass host along for you. If you use a normal route link, then you need to make sure you also pass `host` along with `shop`
+
 ```html
-<p><a href="{{ route('billing', ['plan' => 2, 'shop' => Auth::user()->name]) }}">Upgrade</a></p>
+<p><a href="{{ route('billing', ['plan' => 2, 'shop' => Auth::user()->name, 'host' =>  app('request')->input('host') ]) }}">Upgrade</a></p>
 ```
 
 The above will direct the shop to the billing screen and present them with plan ID #2 from the `plans` table. You can also simply issue a `redirect` in a controller.
