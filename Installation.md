@@ -6,7 +6,7 @@ If you're migrating from the original [Laravel Shopify App](https://github.com/g
 
 `composer remove osiset/laravel-shopify`
 
-First off, the best way is to use Composer to grab the code:
+Then use Composer to grab the new package:
 
 `composer require kyon147/laravel-shopify`
 
