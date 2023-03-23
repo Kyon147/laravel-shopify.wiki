@@ -1,6 +1,10 @@
-*For v17.x.x*
+*For v17.4.x + *
 
 ***
+
+If you're migrating from the original [Laravel Shopify App](https://github.com/gnikyt/laravel-shopify/), you should remove that package first:
+
+`composer remove osiset/laravel-shopify`
 
 First off, the best way is to use Composer to grab the code:
 
