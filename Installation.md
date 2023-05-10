@@ -265,17 +265,17 @@ As of `v17.3.0` the package has changed slightly to support using React, Vue and
 
 If you are using React you can add to your env
 
-`SHOPIFY_FRONTEND_ENGINE="react"`
+`SHOPIFY_FRONTEND_ENGINE="REACT"`
 
 If you are using Vue tou can add 
 
-`SHOPIFY_FRONTEND_ENGINE="vue"`
+`SHOPIFY_FRONTEND_ENGINE="VUE"`
 
 Note: At the moment, these two values do the same thing but have been separated in case there is logic that differs in the future. 
 
 If you are continuing to use the Blade templates then you can leave the ENV variable out of your .env file or just add it in as follows. 
 
-`SHOPIFY_FRONTEND_ENGINE="blade"` - This is the fallback value.
+`SHOPIFY_FRONTEND_ENGINE="BLADE"` - This is the fallback value.
 
 Once you have the SPA enabled, the main difference if authentication. With a frontend engine enabled you will no longer hit the `auth/token` in between routes or when the app is first installed. This means you will need to make sure your SPA gets the JWT token itself otherwise you will not be able to authenticate the frontend with the backend of the app.
 
