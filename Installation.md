@@ -155,6 +155,20 @@ class User extends Authenticatable implements IShopModel
 }
 ```
 
+**IMPORTANT:** From Laravel 10, the password column is automatically casted to a hash. You need to comment it out or remove it otherwise the shop's api key will be unusable. 
+
+```
+ /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        //'password' => 'hashed',
+    ];
+```
+
 ***
 
 ### Jobs
