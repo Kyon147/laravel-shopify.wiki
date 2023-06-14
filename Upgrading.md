@@ -2,13 +2,14 @@
 
 ## v18.0.0 => v18.2.0
 
-Although 18.2.0 should be backwards compatible to change the appbridge CDN you need to add a value to your Shopify config
+Although 18.2.0 should be backwards compatible to change the App Bridge CDN you need to add a value to your Shopify config
 
 ```
 // Set a new CDN URL if you want to host the AppBridge JS yourself or unpkg goes down.
 'appbridge_cdn_url' => env('SHOPIFY_APPBRIDGE_CDN_URL', 'https://unpkg.com'),
 ```
 Then you can change it like so;
+
 `SHOPIFY_APPBRIDGE_CDN_URL="https://cdn.jsdelivr.net/npm"`
 
 `SHOPIFY_APPBRIDGE_CDN_URL="https://unpkg.com"`
