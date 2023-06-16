@@ -1,5 +1,53 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v18.x.x => v19.0.0
+
+v19 releases the theme level support. This checks to see if a theme can use app blocks or just script tags and sets a flag in the database for what level.
+
+This means you will need to run `php artisan migrate` to get the latest changes into your DB. If you are running manual migrations then you will need to add the changes [from this file](https://github.com/Kyon147/laravel-shopify/blob/master/src/resources/database/migrations/2022_06_09_104819_add_theme_support_level_to_users_table.php)
+
+The namespace for the underlying Shopify API Package has also changed. The affected areas are in the shopify-app config file. 
+
+You will need to change the API time store, limit store and deferrer to point to the new namespace. Here's the three updated below.
+
+```
+ /*
+    |--------------------------------------------------------------------------
+    | Shopify API Time Store
+    |--------------------------------------------------------------------------
+    |
+    | This option is for the class which will hold the timestamps for
+    | API calls.
+    |
+    */
+
+    'api_time_store' => env('SHOPIFY_API_TIME_STORE', \Gnikyt\BasicShopifyAPI\Store\Memory::class),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Shopify API Limit Store
+    |--------------------------------------------------------------------------
+    |
+    | This option is for the class which will hold the call limits for REST
+    | and GraphQL.
+    |
+    */
+
+    'api_limit_store' => env('SHOPIFY_API_LIMIT_STORE', \Gnikyt\BasicShopifyAPI\Store\Memory::class),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Shopify API Deferrer
+    |--------------------------------------------------------------------------
+    |
+    | This option is for the class which will handle sleep deferrals for
+    | API calls.
+    |
+    */
+
+    'api_deferrer' => env('SHOPIFY_API_DEFERRER', \Gnikyt\BasicShopifyAPI\Deferrers\Sleep::class),
+```
+
 ## v18.0.0 => v18.2.0
 
 Although 18.2.0 should be backwards compatible to change the App Bridge CDN you need to add a value to your Shopify config
