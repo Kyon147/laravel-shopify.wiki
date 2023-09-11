@@ -299,13 +299,11 @@ Once you have the SPA enabled, the main difference if authentication. With a fro
 
 If you plan on using blade, usually you will be using the session cookie state within Laravel. This will affect things like putting data into the session for error messages and for submitting forms etc. To make sure this works you need to set up the cookie handling.
 
-Secure has to be true
-'secure' => env('SESSION_SECURE_COOKIE', true),
+Secure has to be true `'secure' => env('SESSION_SECURE_COOKIE', true),`
 
-Same site needs to be none
-'same_site' => 'none',
+Same site needs to be none `'same_site' => 'none',`
 
-APP_URL has to be the correct url set to the app you are loading.
+`APP_URL` in the ENV has to be the correct url set to the app you are loading.
 
 Importantly, you have to be on **https** chrome and other browsers no longer allow insecure cookies being set even when you set secure to none it seems.
 
