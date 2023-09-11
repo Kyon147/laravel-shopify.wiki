@@ -283,7 +283,7 @@ If you are using React you can add to your env
 
 If you are using Vue tou can add 
 
-`SHOPIFY_FRONTEND_ENGINE="VUE"`
+~~`SHOPIFY_FRONTEND_ENGINE="VUE"` Please use `REACT` for all SPAs as VUE is not a valid constant value yet.
 
 Note: At the moment, these two values do the same thing but have been separated in case there is logic that differs in the future. 
 
@@ -292,6 +292,24 @@ If you are continuing to use the Blade templates then you can leave the ENV vari
 `SHOPIFY_FRONTEND_ENGINE="BLADE"` - This is the fallback value.
 
 Once you have the SPA enabled, the main difference if authentication. With a frontend engine enabled you will no longer hit the `auth/token` in between routes or when the app is first installed. This means you will need to make sure your SPA gets the JWT token itself otherwise you will not be able to authenticate the frontend with the backend of the app.
+
+***
+
+### Blade specific support
+
+If you plan on using blade, usually you will be using the session cookie state within Laravel. This will affect things like putting data into the session for error messages and for submitting forms etc. To make sure this works you need to set up the cookie handling.
+
+Secure has to be true
+'secure' => env('SESSION_SECURE_COOKIE', true),
+
+Same site needs to be none
+'same_site' => 'none',
+
+APP_URL has to be the correct url set to the app you are loading.
+
+Importantly, you have to be on **https** chrome and other browsers no longer allow insecure cookies being set even when you set secure to none it seems.
+
+This might not be enough for your specific, set up but should help most people to get the session data working. If you still can not save state you'll need to look at your local development set up first. 
 
 ***
 
