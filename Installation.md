@@ -90,7 +90,11 @@ Next, modify `resources/views/welcome.blade.php` to extend this packages' layout
 Middlewares are handled by the provider of this package for you.
 
 `verify.shopify`, handles authentication of the shop, verification, and session token handling for both standard requests and AJAX.
+
+`verify.scopes`, handles checking to make sure the api scopes the user has accepted match the ones set in the env
+
 `auth.webhook`, handles verification of webhooks and their data.
+
 `auth.proxy`, handles verification of proxy requests.
 
 ***
