@@ -1,4 +1,4 @@
-Important: If you are developing locally, and using ngrok or another tunnelling app then you may not receive webhooks correctly.
+Important: If you are developing locally, and using ngrok or another tunnelling app then you may not receive webhooks correctly. Test your webhooks properly on a server before submitting an issue.
 
 ## Creating a Webhook Job
 
