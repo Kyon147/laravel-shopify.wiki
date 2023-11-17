@@ -1,3 +1,5 @@
+Important: If you are developing locally, and using ngrok or another tunnelling app then you may not receive webhooks correctly.
+
 ## Creating a Webhook Job
 
 Create a new job via `php artisan shopify-app:make:webhook [name] [topic]`.
