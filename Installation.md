@@ -350,7 +350,7 @@ Content-Security-Policy: frame-ancestors https://shopify-dev.myshopify.com https
 This app comes with these features built-in. It incorporates the `IframeProtection` middleware into the `web` middleware group by default. However, there may be situations where you need to include an extra domain in the `frame-ancestors`. In such cases, you can configure additional sites in the `configs/shopify-app.php` file.
 
 ```php
-    'iframe_ancestors' => 'mysite.com subdomain.yoursite.net', // domain will be comma separeted
+    'iframe_ancestors' => 'mysite.com subdomain.yoursite.net', // domain will be separated by space
 ```
 
 ---
