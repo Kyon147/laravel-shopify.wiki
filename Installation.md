@@ -1,8 +1,8 @@
 *For v17.4.x+*
 
-***
+---
 
-If you're migrating from the original [Laravel Shopify App](https://github.com/gnikyt/laravel-shopify/), you should remove that package first:
+If you're migrating from the original [[Laravel Shopify App](https://github.com/gnikyt/laravel-shopify/)](https://github.com/gnikyt/laravel-shopify/), you should remove that package first:
 
 `composer remove osiset/laravel-shopify`
 
@@ -10,7 +10,7 @@ Then use Composer to grab the new package:
 
 `composer require kyon147/laravel-shopify`
 
-**Note:** You must install a laravel project first. [Learn how to install Laravel with the official documentation.](https://laravel.com/docs/8.x/installation)
+**Note:** You must install a laravel project first. [[Learn how to install Laravel with the official documentation.](https://laravel.com/docs/8.x/installation)](https://laravel.com/docs/8.x/installation)
 
 ### Providers & Facades
 
@@ -30,7 +30,7 @@ Essentially you will need to fill in the `app_name`, `api_key`, `api_secret`, an
 
 Its recommended you use an env file for the configuration.
 
-***
+---
 
 #### Shopify App
 
@@ -50,7 +50,6 @@ The `callback URL` will point to the home route, while the `redirect_uri` will p
 
 NOTE:Those two URLs must start with https, otherwise you will get an error message:
 "Oauth error invalid_request: The redirect_uri is not whitelisted"
-
 
 #### Routing
 
@@ -83,7 +82,7 @@ Next, modify `resources/views/welcome.blade.php` to extend this packages' layout
 @endsection
 ```
 
-***
+---
 
 ### Middlewares
 
@@ -97,7 +96,7 @@ Middlewares are handled by the provider of this package for you.
 
 `auth.proxy`, handles verification of proxy requests.
 
-***
+---
 
 ### Models
 
@@ -159,7 +158,7 @@ class User extends Authenticatable implements IShopModel
 }
 ```
 
-**IMPORTANT:** From Laravel 10, the password column is automatically casted to a hash. You need to comment it out or remove it otherwise the shop's api key will be unusable. 
+**IMPORTANT:** From Laravel 10, the password column is automatically casted to a hash. You need to comment it out or remove it otherwise the shop's api key will be unusable.
 
 ```php
     /**
@@ -173,7 +172,7 @@ class User extends Authenticatable implements IShopModel
     ];
 ```
 
-***
+---
 
 ### Jobs
 
@@ -183,7 +182,7 @@ By default, Laravel uses the `sync` driver to process jobs. These jobs run immed
 
 This package uses jobs to install webhooks, scripttags, and an option after-install hook if any are defined in the configuration. If you do not have any after-install hooks, scripttags, or webhooks to install on the shop, you may skip this section.
 
-If you do however, you can leave the `sync` driver as default. But, it may impact load times for the customer accessing the app. It's recommended to set up Redis or database as your default driver in `config/queue.php` so jobs can run in the background and not affect the frontend performance. See [Laravel's docs on setting up queue drivers](https://laravel.com/docs/7.x/queues).
+If you do however, you can leave the `sync` driver as default. But, it may impact load times for the customer accessing the app. It's recommended to set up Redis or database as your default driver in `config/queue.php` so jobs can run in the background and not affect the frontend performance. See [[Laravel's docs on setting up queue drivers](https://laravel.com/docs/7.x/queues)](https://laravel.com/docs/7.x/queues).
 
 For more information on creating webhooks, see [[Creating Webhooks]] of this wiki or [[After Authentication Job]].
 
@@ -242,7 +241,7 @@ Next, edit `config/shopify-app.php` to enable the job:
 
 Use your environment file to replace the values, such as the domain, but set the topic to `app/uninstalled` and the path as `/webhook/app-uninstalled` will allow the webhook manager to do the heavy lifting for you.
 
-***
+---
 
 ### Migrations
 
@@ -260,7 +259,7 @@ php artisan vendor:publish --tag=shopify-migrations
 
 This will publish the migrations to your app's migration folder. When you're satisfied, run `php artisan migrate` to commit the changes.
 
-***
+---
 
 ### CSRF
 
@@ -276,28 +275,29 @@ protected $except = [
 
 This will exclude all routes from verifying CSRF.
 
-***
+---
 
 ### SPA Support
+
 As of `v17.3.0` the package has changed slightly to support using React, Vue and other Single Page Applications.
 
 If you are using React you can add to your env
 
 `SHOPIFY_FRONTEND_ENGINE="REACT"`
 
-If you are using Vue tou can add 
+If you are using Vue tou can add
 
 ~~`SHOPIFY_FRONTEND_ENGINE="VUE"` Please use `REACT` for all SPAs as VUE is not a valid constant value yet.
 
-Note: At the moment, these two values do the same thing but have been separated in case there is logic that differs in the future. 
+Note: At the moment, these two values do the same thing but have been separated in case there is logic that differs in the future.
 
-If you are continuing to use the Blade templates then you can leave the ENV variable out of your .env file or just add it in as follows. 
+If you are continuing to use the Blade templates then you can leave the ENV variable out of your .env file or just add it in as follows.
 
 `SHOPIFY_FRONTEND_ENGINE="BLADE"` - This is the fallback value.
 
 Once you have the SPA enabled, the main difference if authentication. With a frontend engine enabled you will no longer hit the `auth/token` in between routes or when the app is first installed. This means you will need to make sure your SPA gets the JWT token itself otherwise you will not be able to authenticate the frontend with the backend of the app.
 
-***
+---
 
 ### Blade specific support
 
@@ -311,13 +311,13 @@ Same site needs to be none `'same_site' => 'none',`
 
 Importantly, you have to be on **https** chrome and other browsers no longer allow insecure cookies being set even when you set secure to none it seems.
 
-This might not be enough for your specific, set up but should help most people to get the session data working. If you still can not save state you'll need to look at your local development set up first. 
+This might not be enough for your specific, set up but should help most people to get the session data working. If you still can not save state you'll need to look at your local development set up first.
 
-***
+---
 
 ### AppBridge
 
-Important: If you use the `frontend_engine` option above then you will no longer generate tokens in the blade templates. You will still need to remove the X-Frame-Options as described below. 
+Important: If you use the `frontend_engine` option above then you will no longer generate tokens in the blade templates. You will still need to remove the X-Frame-Options as described below.
 
 By default Appbridge is enabled and required for session tokens.
 
@@ -331,13 +331,36 @@ add_header X-Frame-Options "SAMEORIGIN";
 
 The Nginx configuration is found in `Laravel Forge` at the very bottom of the page for the site in question: `Files->Edit Nginx Configuration`.
 
-***
+---
+
+## Content Security Policy (CSP)
+
+Shopify loads embedded apps within an **iframe**, implying that Shopify injects cross-site scripts on their end. Shopify mandates app developers to guard against XSS (Cross-Site Scripting) vulnerabilities. This is why they advocate for using Content Security Policy (CSP) to both prevent and identify XSS attacks. For further information on iframe protection, [[click here](https://shopify.dev/docs/apps/store/security/iframe-protection)](https://shopify.dev/docs/apps/store/security/iframe-protection)
+
+If your application is embedded, it is crucial to ensure that it is only frameable within the authenticated shop domain. Dynamically set the frame-ancestors directive based on the current shop domain and the Shopify admin domain. This directive ensures that your application can only be framed within the shop admin.
+
+For instance, if the shop 'shopify-dev.myshopify.com' installs your application, the response headers from your application, when rendered by this shop, will include the following frame-ancestors declaration:
+
+```bash
+Content-Security-Policy: frame-ancestors https://shopify-dev.myshopify.com https://admin.shopify.com;
+```
+
+> Note: The `frame-ancestors` declaration must be different for every shop, and these headers must be present in any routes that render HTML content.
+
+This app comes with these features built-in. It incorporates the `IframeProtection` middleware into the `web` middleware group by default. However, there may be situations where you need to include an extra domain in the `frame-ancestors`. In such cases, you can configure additional sites in the `configs/shopify-app.php` file.
+
+```php
+    'iframe_ancestors' => 'mysite.com subdomain.yoursite.net', // domain will be comma separeted
+```
+
+---
 
 ### Theme Block Support
-As of `17.2.0` the package looks to see if the current main theme of the install store has full, partial or no support of the Shopify Theme 2.0. 
 
-A new field is included into the users table which will store the support level and if unsupported will fire of script tags. If fully support, script tags will not be fired as you will need to use Theme extensions to provide functionality on the storefront. 
+As of `17.2.0` the package looks to see if the current main theme of the install store has full, partial or no support of the Shopify Theme 2.0.
 
-***
+A new field is included into the users table which will store the support level and if unsupported will fire of script tags. If fully support, script tags will not be fired as you will need to use Theme extensions to provide functionality on the storefront.
+
+---
 
 **What's next?** You can review [[the authentication process|Authentication-Process]] for a better understanding of how to work with Shopify session tokens.
