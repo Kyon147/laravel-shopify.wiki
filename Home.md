@@ -24,6 +24,7 @@
   - [[Accessing the Shopify API for the Current Shop|Usage#accessing-api-for-the-current-shop]]
   - [[Accessing the Current Shop's Plan Charge|Usage#accessing-shops-plan-charge]]
   - [[Rate Limiting|Usage#rate-limiting]]
+- [[Event Listener System]]
 
 ## Other Topics
 
