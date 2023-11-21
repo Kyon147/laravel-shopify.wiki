@@ -335,7 +335,7 @@ The Nginx configuration is found in `Laravel Forge` at the very bottom of the pa
 
 ### Content Security Policy (CSP)
 
-Shopify loads embedded apps within an **iframe**, implying that Shopify injects cross-site scripts on their end. Shopify mandates app developers to guard against XSS (Cross-Site Scripting) vulnerabilities. This is why they advocate for using Content Security Policy (CSP) to both prevent and identify XSS attacks. For further information on iframe protection, [[click here](https://shopify.dev/docs/apps/store/security/iframe-protection)](https://shopify.dev/docs/apps/store/security/iframe-protection)
+Shopify loads embedded apps within an **iframe**, implying that Shopify injects cross-site scripts on their end. Shopify mandates app developers to guard against XSS (Cross-Site Scripting) vulnerabilities. This is why they advocate for using Content Security Policy (CSP) to both prevent and identify XSS attacks. For further information on iframe protection, [click here](https://shopify.dev/docs/apps/store/security/iframe-protection)](https://shopify.dev/docs/apps/store/security/iframe-protection)
 
 If your application is embedded, it is crucial to ensure that it is only frameable within the authenticated shop domain. Dynamically set the frame-ancestors directive based on the current shop domain and the Shopify admin domain. This directive ensures that your application can only be framed within the shop admin.
 
