@@ -15,6 +15,7 @@
   - [[CSRF|Installation#csrf]]
   - [[SPA Support|Installation#spa-support]]
   - [[AppBridge|Installation#appbridge]]
+  - [[Content Security Policy (CSP)|Installation#content-security-policy-csp]]
   - [[Theme Extensions Support|Installation#theme-block-support]]
 
 - [[Route List]]
