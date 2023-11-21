@@ -1,6 +1,6 @@
-# Event Listener System (WIP)
+# Introduction
 
-In the `v20.0.0` release (INSERT VERSION NUMBER HERE), an Event Listener system has been introduced. This system leverages Laravel's powerful event listener framework, enabling you to seamlessly monitor internal events within your application. This functionality empowers you to execute supplementary tasks in response to these events, enhancing the flexibility and extensibility of your application.
+In the `v20.0.0` release, an Event Listener system has been introduced. This system leverages Laravel's powerful event listener framework, enabling you to seamlessly monitor internal events within your application. This functionality empowers you to execute supplementary tasks in response to these events, enhancing the flexibility and extensibility of your application.
 
 ## Available Events
 
