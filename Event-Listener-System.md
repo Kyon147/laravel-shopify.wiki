@@ -138,7 +138,7 @@ Now, when a store activates a new plan, the store owner will receive an email.
 
 `public ShopId $shopId`
 
-### `ShopAuthenticatedEvent::class`
+### `ShopAuthenticatedEvent::class`
 
 **<u>Properties</u>**:
 
