@@ -15,17 +15,17 @@ To enable billing on your app, there is configuration already in `config/shopify
 + [Declined charge handling](#declined-charges)
 
 ## SPA Mode (Important please read)
-`If you have SHOPIFY_FRONTEND_ENGINE="REACT"` enabled then you cannot use the "Billable" middleware. 
+`If you have SHOPIFY_FRONTEND_ENGINE="REACT"` enabled, then you cannot use the "Billable" middleware. 
 
-This is because "SPA mode" overrides the authentication process to allow you to managed the JWT token yourself. The caveat is that the "user" is not logged into the Laravel auth manager.
+This is because "SPA mode" overrides the authentication process to allow you to manage the JWT token yourself. The caveat is that the "user" is not logged into the Laravel auth manager.
 
 The solution is to manage the billing yourself within the SPA app. 
 
-You can still use the bulling routes as usual to push your customers from your SPA app to the billing accept screens etc using `/billing/{plain_id]` etc but remember to pass the  `shop` and `host` param so that you can be returned correctly. 
+You can still use the billing routes as usual to push your customers from your SPA app to the billing accept screens etc using `/billing/{plain_id]` etc, but remember to pass the  `shop` and `host` param so that you can be returned correctly. 
 
 ## Options / Setup
 
-*Note: Below are examples all based on env variables, you're free to use the standard `config/shopify-app.php` file as well*
+*Note: Below are examples, all based on env variables. You're free to use the standard `config/shopify-app.php` file as well*
 
 Here is an example setup to get a basic app into billable mode:
 
@@ -51,7 +51,7 @@ Here is an explanation of the configuration, many are already set with sane-defa
 
 `SHOPIFY_BILLING_REDIRECT="/url/path"` for setting the path to handle the accepting or declining of the application charge (default: /billing/process)
 
-*Note: Its not recommended to change this unless you're using custom logic or overriding the billing controller.*
+*Note: It is not recommended to change this unless you're using custom logic or overriding the billing controller.*
 
 ## Creating Plans
 
