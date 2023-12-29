@@ -1,6 +1,6 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
-v19.x.x => v19.2.0
+## v19.x.x => v19.2.0
 
 This version added in a automated way to verify that your api scopes have not changed.
 
