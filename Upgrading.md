@@ -1,5 +1,11 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+v19.x.x => v19.2.0
+
+This version added in a automated way to verify that your api scopes have not changed.
+
+You can add `verfiy.scopes` to your route middleware and it will check the current scopes with the shop vs the ones set in your config. If they are different it will push them to re-auth and accept the new permissions.
+
 ## v18.x.x => v19.0.0
 
 v19 releases the theme level support. This checks to see if a theme can use app blocks or just script tags and sets a flag in the database for what level.
