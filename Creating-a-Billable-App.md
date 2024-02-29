@@ -21,7 +21,7 @@ This is because "SPA mode" overrides the authentication process to allow you to 
 
 The solution is to manage the billing yourself within the SPA app. 
 
-You can still use the billing routes as usual to push your customers from your SPA app to the billing accept screens etc using `/billing/{plain_id]` etc, but remember to pass the  `shop` and `host` param so that you can be returned correctly. 
+You can still use the billing routes as usual to push your customers from your SPA app to the billing accept screens etc using `/billing/{plan_id]` etc, but remember to pass the  `shop` and `host` param so that you can be returned correctly. 
 
 ## Options / Setup
 
