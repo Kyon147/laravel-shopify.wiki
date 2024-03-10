@@ -94,7 +94,7 @@ Here's how the flow works:
 1. Shop installs the app
 2. Shop accepts the app's permissions
 3. Shop is presented with the billing screen to accept or decline
-    * 3a. If they accept, charge is activated, freemium is disabled, charge ID is saved to database, shop is sent to your app's homepage
+    * 3a. If they accept, charge is activated, freemium is disabled, charge ID (plan_id on users table) is saved to database, shop is sent to your app's homepage
     * 3b. If they decline, charge is marked declined, shop is sent to error screen saying they did not pay.
 
 *Note: If billing is being applied on top of an existing app, when the shop accesses your app, they will be sent to the billing screen.*
