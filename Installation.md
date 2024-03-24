@@ -281,11 +281,11 @@ This will exclude all routes from verifying CSRF.
 
 As of `v17.3.0` the package has changed slightly to support using React, Vue and other Single Page Applications.
 
-If you are using React you can add to your env
+If you are using React, you can add to your env
 
 `SHOPIFY_FRONTEND_ENGINE="REACT"`
 
-If you are using Vue tou can add
+If you are using Vue, you can add
 
 ~~`SHOPIFY_FRONTEND_ENGINE="VUE"` Please use `REACT` for all SPAs as VUE is not a valid constant value yet.
 
