@@ -1,5 +1,11 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v20.0.0 => v21.0.0
+Laravel 11 support was added please make sure you check the Laravel requirements https://laravel.com/docs/11.x/upgrade
+
+## v19.x.x => v20.0.0
+Base Shopify API version was updated so there could be breaking api changes so please check.
+
 ## v19.x.x => v19.2.0
 
 This version added in a automated way to verify that your api scopes have not changed.
