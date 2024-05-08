@@ -10,7 +10,7 @@ Then use Composer to grab the new package:
 
 `composer require kyon147/laravel-shopify`
 
-**Note:** You must install a laravel project first. [[Learn how to install Laravel with the official documentation.](https://laravel.com/docs/8.x/installation)](https://laravel.com/docs/8.x/installation)
+**Note:** You must install a laravel project first. [[Learn how to install Laravel with the official documentation.](https://laravel.com/docs/11.x/installation)](https://laravel.com/docs/11.x/installation)
 
 ### Providers & Facades
 
