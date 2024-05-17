@@ -1,5 +1,8 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v21.0.0 => v21.1.0
+The api version for Shopify has been upgraded, so check to make sure your app is not affected by any api changes.
+
 ## v20.0.0 => v21.0.0
 Laravel 11 support was added please make sure you check the Laravel requirements https://laravel.com/docs/11.x/upgrade
 
