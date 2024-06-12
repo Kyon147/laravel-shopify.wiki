@@ -273,7 +273,19 @@ protected $except = [
 ];
 ```
 
-This will exclude all routes from verifying CSRF.
+This will exclude all routes from verifying CSRF. 
+
+In Laravel 11, you should add the following code to bootstrap/app.php file. 
+
+Check [the official documentation](https://laravel.com/docs/11.x/csrf#csrf-excluding-uris) for more details.
+
+```php
+->withMiddleware(function (Middleware $middleware) {
+        $middleware->validateCsrfTokens(except: [
+            '*',
+        ]);
+    })
+```
 
 ---
 
