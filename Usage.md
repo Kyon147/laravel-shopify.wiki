@@ -76,7 +76,7 @@ use Osiset\ShopifyApp\Services\ChargeHelper;
 $shop = Auth::user();
 $chargeHelper = app()->make(ChargeHelper::class);
 $charge = $chargeHelper->chargeForPlan($shop->plan->getId(), $shop);
-$chargeApi = $chargeHelper->useCharge($charge->getReference())->retrieve(); 
+$chargeApi = $chargeHelper->useCharge($charge->getReference())->retrieve($shop); 
 ```
 
 ## Rate Limiting
