@@ -1,3 +1,5 @@
+> pending: https://github.com/Kyon147/laravel-shopify/wiki/Working-with-App-Extensions
+
 You can use [Shopify App Extensions](https://shopify.dev/docs/apps/build/app-extensions/list-of-app-extensions) with your Laravel backend.
 
 Steps to achieve this:
