@@ -6,6 +6,9 @@ If you are facing an issue where the session token is expired or the `auth/token
 
 Out of sync computer times will cause the token to be always expired.
 
+### Redirect url
+Sometimes if your app is redirecting through the auth/token and has itself as the redirect it can cause an infinite loop.
+
 ## Missing auth url
 This typically happens because there is a mismatch somewhere in the authentication and it usually but not always caused by incorrect API keys set in your partners account for the app.
 
