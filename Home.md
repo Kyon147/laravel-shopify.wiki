@@ -58,6 +58,9 @@
 
 - [[Creating application proxies|App-Proxies]]
 
+### App Extensions
+- [[Working with app extensions|Working-with-App-Extensions]]
+
 ### Misc.
 
 - [[Authentication Process|Authentication-Process]] (info)
