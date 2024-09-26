@@ -1,7 +1,22 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
 ## v21.1.0 => v21.2.0
-Some small comments were added to the config but nothing should be breaking changes between this version and the previous.
+Some small comments and additions were added to the config but nothing should be breaking changes between this version and the previous.
+
+```
+    /*
+    |--------------------------------------------------------------------------
+    | Sub Domain
+    |--------------------------------------------------------------------------
+    |
+    | This is the subdomain where Shopify will be accessible from. If the
+    | setting is null, Shopify will reside under the same domain as the
+    | application. Otherwise, this value will be used as the subdomain.
+    |
+    */
+
+    'domain' => env('SHOPIFY_DOMAIN'),
+```
 
 ## v21.0.0 => v21.1.0
 The api version for Shopify has been upgraded, so check to make sure your app is not affected by any api changes.
