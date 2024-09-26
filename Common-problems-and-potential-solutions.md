@@ -11,3 +11,7 @@ This typically happens because there is a mismatch somewhere in the authenticati
 
 ## Uninstall job not working
 If you have read through the wiki on how to set this up and it is still not working, confirm it is not working on an actual server. Local testing of Shopify web hooks is unreliable even when using ngrok sometimes.
+
+## Missing shop domain exception
+
+If you see this issue sometimes in your error logs, it is likely caused by a bot trying to visit your app that is outside the Shopify admin and none of the usual hmac, shop etc queries are missing. 
