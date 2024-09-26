@@ -59,6 +59,7 @@
 - [[Creating application proxies|App-Proxies]]
 
 ### App Extensions
+- [[How to create an app extension|How-to-create-App-Extension]]
 - [[Working with app extensions|Working-with-App-Extensions]]
 
 ### Misc.
