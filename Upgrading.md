@@ -1,5 +1,8 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+#v21.1.0 => v21.2.0
+Some small comments were added to the config but nothing should be breaking changes between this version and the previous.
+
 ## v21.0.0 => v21.1.0
 The api version for Shopify has been upgraded, so check to make sure your app is not affected by any api changes.
 
