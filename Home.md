@@ -33,6 +33,7 @@
 - [[Upgrading]]
 - [[Testing]]
 - [[Releasing / Versioning]]
+- [[Common issues and solutions|Common-problems-and-potential-solutions]]
 
 ## How-Tos / Information
 
