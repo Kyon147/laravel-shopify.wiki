@@ -1,5 +1,22 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v21.2.0 => v22.0.0
+**Important:** This is a major release. Please test your upgrade locally beforehand.
+
+This version moves away from the the older AppBridge to AppBridge v4 which no longer requires initialising with host the same way.
+
+These config values are no deprecated and have been removed from the config.
+
+`SHOPIFY_APPBRIDGE_ENABLED`
+`SHOPIFY_APPBRIDGE_VERSION`
+`SHOPIFY_APPBRIDGE_CDN_URL`
+
+Turbolinks/Livewire has also been removed in this version
+
+`SHOPIFY_TURBO_ENABLED`
+
+If you have overloaded the default.blade.php file please see the [changes](https://github.com/Kyon147/laravel-shopify/pull/361/files#diff-0fea608ea3564d9f8aa98374bd31b858bc0aaf5caf362c0416593c372dae02ba) that were made so you can make the same updates.
+
 ## v21.1.0 => v21.2.0
 Some small comments and additions were added to the config but nothing should be breaking changes between this version and the previous.
 
