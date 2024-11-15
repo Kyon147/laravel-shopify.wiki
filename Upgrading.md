@@ -5,7 +5,7 @@
 
 This version moves away from the the older AppBridge to AppBridge v4 which no longer requires initialising with host the same way.
 
-These config values are no deprecated and have been removed from the config.
+These config values are now deprecated and have been removed from the config.
 
 `SHOPIFY_APPBRIDGE_ENABLED`
 `SHOPIFY_APPBRIDGE_VERSION`
