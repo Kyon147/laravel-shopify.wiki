@@ -71,14 +71,13 @@ Next, modify `resources/views/welcome.blade.php` to extend this packages' layout
 @section('content')
     <!-- You are: (shop domain name) -->
     <p>You are: {{ $shopDomain ?? Auth::user()->name }}</p>
-@endsection
 
-@section('scripts')
-    @parent
-
-    <script>
-        actions.TitleBar.create(app, { title: 'Welcome' });
-    </script>
+    <ui-title-bar title="Products">
+    <button onclick="console.log('Secondary action')">Secondary action</button>
+    <button variant="primary" onclick="console.log('Primary action')">
+        Primary action
+    </button>
+    </ui-title-bar>
 @endsection
 ```
 
