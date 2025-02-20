@@ -17,6 +17,8 @@ Turbolinks/Livewire has also been removed in this version
 
 If you have overloaded the default.blade.php file please see the [changes](https://github.com/Kyon147/laravel-shopify/pull/361/files#diff-0fea608ea3564d9f8aa98374bd31b858bc0aaf5caf362c0416593c372dae02ba) that were made so you can make the same updates.
 
+If you are getting issues with the token file, try clearing your view and other caches.
+
 ## v21.1.0 => v21.2.0
 Some small comments and additions were added to the config but nothing should be breaking changes between this version and the previous.
 
