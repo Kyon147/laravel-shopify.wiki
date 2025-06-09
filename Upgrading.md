@@ -1,5 +1,13 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v23.1.0 => v23.1.0
+
+There should be no breaking changes here but authentication was updated to allow for managed installation flows so please create an issue if you see something.
+
+##  v22.0.0 => v23.0.0
+
+No breaking changes.
+
 ## v21.2.0 => v22.0.0
 **Important:** This is a major release. Please test your upgrade locally beforehand.
 
