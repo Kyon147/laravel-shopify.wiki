@@ -292,21 +292,21 @@ Check [the official documentation](https://laravel.com/docs/11.x/csrf#csrf-exclu
 
 As of `v17.3.0` the package has changed slightly to support using React, Vue and other Single Page Applications.
 
-If you are using React, you can add to your env
+If you are using React, Vue or something else, you can add to your env
 
-`SHOPIFY_FRONTEND_ENGINE="REACT"`
-
-If you are using Vue, you can add
-
-~~`SHOPIFY_FRONTEND_ENGINE="VUE"` Please use `REACT` for all SPAs as VUE is not a valid constant value yet.
+`SHOPIFY_FRONTEND_ENGINE="SPA"`
 
 Note: At the moment, these two values do the same thing but have been separated in case there is logic that differs in the future.
 
 If you are continuing to use the Blade templates then you can leave the ENV variable out of your .env file or just add it in as follows.
 
-`SHOPIFY_FRONTEND_ENGINE="BLADE"` - This is the fallback value.
+`SHOPIFY_FRONTEND_ENGINE="MPA"` - This is the fallback value.
 
-Once you have the SPA enabled, the main difference if authentication. With a frontend engine enabled you will no longer hit the `auth/token` in between routes or when the app is first installed. This means you will need to make sure your SPA gets the JWT token itself otherwise you will not be able to authenticate the frontend with the backend of the app.
+Once you have the SPA enabled, the main difference is authentication. 
+
+With a frontend engine enabled you will no longer hit the `auth/token` in between routes or when the app is first installed. This means you will need to make sure your SPA gets the JWT token itself otherwise you will not be able to authenticate the frontend with the backend of the app.
+
+This is usually done using one of React/Shopify Provider for example. 
 
 ---
 
