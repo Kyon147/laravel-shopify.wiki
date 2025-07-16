@@ -1,6 +1,16 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
-## v23.1.0 => v23.1.0
+## v23.1.0 => v24.0.0
+
+v24 has a breaking change on how we decide if something is a single page application or a multi-page one.
+
+For SPA's you can now use `SHOPIFY_FRONTEND_ENGINE="SPA"`
+
+For Blade and other traditional apps you can use `SHOPIFY_FRONTEND_ENGINE="MPA"`
+
+** Important: ** The existing keys `BLADE` and `REACT` will no longer work with this version so please upgrade your configs.
+
+## v23.0.0 => v23.1.0
 
 There should be no breaking changes here but authentication was updated to allow for managed installation flows so please create an issue if you see something.
 
