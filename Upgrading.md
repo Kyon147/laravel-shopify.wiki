@@ -16,7 +16,7 @@ There should be no breaking changes here but authentication was updated to allow
 
 ##  v22.0.0 => v23.0.0
 
-No breaking changes but Laravel 12 support was added, so please see their upgrade guide.
+No breaking changes but Laravel 12 support was added, so [please see their upgrade guide.](https://laravel.com/docs/12.x/upgrade)
 
 ## v21.2.0 => v22.0.0
 **Important:** This is a major release. Please test your upgrade locally beforehand.
