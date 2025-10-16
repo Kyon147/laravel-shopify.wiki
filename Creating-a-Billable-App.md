@@ -15,13 +15,16 @@ To enable billing on your app, there is configuration already in `config/shopify
 + [Declined charge handling](#declined-charges)
 
 ## SPA Mode (Important please read)
-`If you have SHOPIFY_FRONTEND_ENGINE="REACT"` enabled, then you cannot use the "Billable" middleware. 
 
-This is because "SPA mode" overrides the authentication process to allow you to manage the JWT token yourself. The caveat is that the "user" is not logged into the Laravel auth manager.
+**_Note: No longer valid once this PR is merged: https://github.com/Kyon147/laravel-shopify/pull/437_**
 
-The solution is to manage the billing yourself within the SPA app. 
+<del> `If you have SHOPIFY_FRONTEND_ENGINE="REACT"` enabled, then you cannot use the "Billable" middleware. </del>
 
-You can still use the billing routes as usual to push your customers from your SPA app to the billing accept screens etc using `/billing/{plan_id]` etc, but remember to pass the  `shop` and `host` param so that you can be returned correctly. 
+<del>This is because "SPA mode" overrides the authentication process to allow you to manage the JWT token yourself. The caveat is that the "user" is not logged into the Laravel auth manager.</del>
+
+<del>The solution is to manage the billing yourself within the SPA app. </del>
+
+<del> You can still use the billing routes as usual to push your customers from your SPA app to the billing accept screens etc using `/billing/{plan_id]` etc, but remember to pass the  `shop` and `host` param so that you can be returned correctly. </del>
 
 ## Options / Setup
 
@@ -168,10 +171,11 @@ The middleware will check the following:
 3. If the shop is not set to freemium
 4. If the shop is not on a billing plan
 
-If all checks pass, the request will be redirected to the billing flow
+If all checks pass, the request will be redirected to the billing flow for **Multipage apps** (ex: blade) and return `402 status `code with redirect url for **SPA**
 
 ### Usage
 
+### For MPA
 Currently its used only on the app's home route. In most cases, this is all you will need because every time a shop clicks your app from their Shopify admin, it will go through to the home route by default which includes the shop authorization middleware, and the billable middleware.
 
 If you'd like to use it on more routes, here's an example usage:
@@ -184,6 +188,10 @@ Route::get(
 ->middleware(['auth.shopify', 'billable']) // <---
 ->name('settings');
 ```
+### For SPA
+In case of SPA the middleware returns json response with 402 status code and a key named `forceRedirectUrl` you can use this URL to redirect user to billing page or show your own pricing page to choose a plan based on this status code.
+
+Unlike MPA you might need to apply this middleware to multiple routs (not just home route) if you allow your users to directly visit any page by entering URL in the url bar
 
 ## Declined Charges
 With the latest admin UI changes in Shopify, cancelled charges now open up the slide up a admin settings. When you close this if you are on anything below `v17.2.0` you will get an error. This is because shopify redirect back to the `billing/process` route without a chargeId. 
