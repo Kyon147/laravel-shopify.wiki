@@ -1,5 +1,17 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v25.0.0 => v25.0.1
+No breaking changes but error handling is different for billing on SPA now.
+
+Before, we throw an error that you can catch but now the ajax request will return `402` instead of failing. See https://github.com/Kyon147/laravel-shopify/pull/437
+
+## v24.1.0 => v25.0.0
+There should not be any breaking changes but the checkout ui extensions now only authenticate on one session token param so if you have any issues with UI extensions, please create a ticket.
+
+## v24.0.0 => v24.1.0
+
+This update adds app bridge b4 to the fullpage redirect so you will need to update your views if you've extended from the package ones.
+
 ## v23.1.0 => v24.0.0
 
 v24 has a breaking change on how we decide if something is a single page application or a multi-page one.
