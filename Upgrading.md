@@ -1,5 +1,8 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v25.0.1 => v25.1.0
+No breaking changes but your queues will work as expected now rather than all being on the "default" queue. So check your jobs and queues to be sure.
+
 ## v25.0.0 => v25.0.1
 No breaking changes but error handling is different for billing on SPA now.
 
