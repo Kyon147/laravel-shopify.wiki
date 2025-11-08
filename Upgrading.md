@@ -19,6 +19,8 @@ This update adds app bridge b4 to the fullpage redirect so you will need to upda
 
 v24 has a breaking change on how we decide if something is a single page application or a multi-page one.
 
+The config value has changed from `frontend_engine` to `frontend_type` to change it in `/config/shopify-app.php`
+
 For SPA's you can now use `SHOPIFY_FRONTEND_ENGINE="SPA"`
 
 For Blade and other traditional apps you can use `SHOPIFY_FRONTEND_ENGINE="MPA"`
