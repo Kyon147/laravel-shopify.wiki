@@ -191,7 +191,7 @@ Route::get(
 ### For SPA
 In case of SPA the middleware returns json response with 402 status code and a key named `forceRedirectUrl` you can use this URL to redirect user to billing page or show your own pricing page to choose a plan based on this status code.
 
-Unlike MPA you might need to apply this middleware to multiple routs (not just home route) if you allow your users to directly visit any page by entering URL in the url bar
+Unlike MPA you might need to apply this middleware to multiple routes (not just home route) if you allow your users to directly visit any page by entering URL in the url bar
 
 ## Declined Charges
 With the latest admin UI changes in Shopify, cancelled charges now open up the slide up a admin settings. When you close this if you are on anything below `v17.2.0` you will get an error. This is because shopify redirect back to the `billing/process` route without a chargeId. 
