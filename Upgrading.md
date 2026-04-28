@@ -1,5 +1,20 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v25.1.0 => v25.2.0
+
+This release introduces optional support for Shopify’s expiring offline access tokens, which is required for new public apps starting April 1, 2026. The feature remains disabled by default so existing apps will keep their current behavior.
+
+**Upgrade Steps:**
+1. Run `php artisan migrate` to publish the new migration. This adds the `shopify_offline_refresh_token`, `shopify_offline_access_token_expires_at`, and `shopify_offline_refresh_token_expires_at` columns to your shops table.
+2. If you are creating a new app or need expiring offline tokens, enable it by adding `SHOPIFY_EXPIRING_OFFLINE_TOKENS=true` to your `.env` file.
+3. Keep your `APP_KEY` stable, as the package uses it to encrypt the stored refresh tokens.
+
+**⚠️ Interface Changes (For Custom Implementations):**
+If you are using the default package traits and commands, no action is required. However, if you have custom implementations of the underlying package contracts, you must update them to satisfy the new signatures:
+* `Osiset\ShopifyApp\Contracts\ShopModel` now requires the `hasExpiringOfflineAccess()` method.
+* `Osiset\ShopifyApp\Contracts\Commands\Shop::setAccessToken` has gained new optional parameters to handle offline refresh metadata.
+
+
 ## v25.0.1 => v25.1.0
 No breaking changes but your queues will work as expected now rather than all being on the "default" queue. So check your jobs and queues to be sure.
 
