@@ -1,5 +1,18 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v25.x.x => v26.0.0
+
+**Important:** This is a major release due to updated minimum environment requirements. 
+
+To align with official support policies, support for older versions of PHP and Laravel has been dropped. While there are no breaking changes to the package's internal API, you must ensure your application meets the new minimum system requirements before upgrading:
+
+* **PHP:** 8.2 or higher (Support for 8.0 and 8.1 has been removed; 8.5 is now supported).
+* **Laravel:** 12.x or 13.x (Support for Laravel 8, 9, 10, and 11 has been removed).
+
+Please ensure your server environment is updated and refer to the official Laravel upgrade guides before bumping this package version:
+* [Laravel 12 Upgrade Guide](https://laravel.com/docs/12.x/upgrade)
+* [Laravel 13 Upgrade Guide](https://laravel.com/docs/13.x/upgrade)
+
 ## v25.1.0 => v25.2.0
 
 This release introduces optional support for Shopify’s expiring offline access tokens, which is required for new public apps starting April 1, 2026. The feature remains disabled by default so existing apps will keep their current behavior.
