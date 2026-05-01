@@ -1,5 +1,13 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v26.0.0 => v26.1.0
+
+This is a minor update that adds support for Laravel Boost. If you're using Laravel Boost, you can run the following command to install the guidelines in your project, for the agent(s) of your choice:
+
+```
+php artsian boost:update
+```
+
 ## v25.x.x => v26.0.0
 
 **Important:** This is a major release due to updated minimum environment requirements. 
