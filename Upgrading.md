@@ -1,5 +1,11 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v26.1.0 => v27.0.0
+
+This major release introduces native support for Shopify's mandatory expiring offline access tokens and automatic token rotation. This release includes required contract/interface updates and configuration defaults for legacy merchant migrations.
+
+Please read the full [[Expiring Offline Access Tokens]] guide for comprehensive setup instructions, configuration options, and strategies for protecting long-running queue jobs.
+
 ## v26.0.0 => v26.1.0
 
 This is a minor update that adds support for Laravel Boost. If you're using Laravel Boost, you can run the following command to install the guidelines in your project, for the agent(s) of your choice:

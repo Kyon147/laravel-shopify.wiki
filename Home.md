@@ -31,6 +31,7 @@
 
 - [[Changelog]]
 - [[Upgrading]]
+- [[Expiring Offline Access Tokens]]
 - [[Testing]]
 - [[Releasing / Versioning]]
 - [[Common issues and solutions|Common-problems-and-potential-solutions]]
