@@ -69,6 +69,15 @@ php artisan shopify-app:migrate-expiring-offline-tokens
 php artisan shopify-app:migrate-expiring-offline-tokens --shop=example.myshopify.com
 ```
 
+> **Using the `sync` queue driver with a large number of shops?** The command processes all shops in a single run, making a live Shopify API call for each one. On large datasets (thousands of shops) this can take a long time and is vulnerable to process interruption. In this case it is recommended to either switch to an async queue driver for the migration, or process shops in smaller batches using the `--shop` option with a comma-separated list:
+>
+> ```bash
+> php artisan shopify-app:migrate-expiring-offline-tokens \
+>   --shop=store1.myshopify.com,store2.myshopify.com,store3.myshopify.com
+> ```
+>
+> If a shop fails (e.g. a stale token from a store that has uninstalled your app), a warning is emitted and the command continues with the remaining shops.
+
 ### Option C: Programmatic Migration
 If you prefer to build a custom UI workflow, an admin dashboard toggle, or a specialized script, you can execute the underlying action class directly:
 
