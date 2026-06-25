@@ -1,5 +1,12 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v27.0.0 => v27.0.1
+
+This patch releases addresses a couple of issues in regards to the recent token migration work that was released in v27:
+
+- Attempts to migrate stores are now wrapped in a `try/catch` so applications using the `sync` queue driver can continue migrating, even if one shop fails.
+- Changes have been made to account for if a token is removed for a store. Previously it would fail silently. Now it will send the store back to authenticate. 
+
 ## v26.1.0 => v27.0.0
 
 This major release introduces native support for Shopify's mandatory expiring offline access tokens and automatic token rotation. This release includes required contract/interface updates and configuration defaults for legacy merchant migrations.
