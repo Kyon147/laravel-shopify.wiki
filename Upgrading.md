@@ -1,5 +1,20 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v27.0.x => v27.1.0
+
+No breaking changes. Offline-token migrate and refresh batch commands can now target a specific queue and connection (same pattern as webhooks / scripttags / after_authenticate).
+
+**Optional config** (publish or merge into `config/shopify-app.php` if you maintain a local copy):
+
+- `job_queues.migrate_expiring_offline_tokens` / `job_connections.migrate_expiring_offline_tokens`
+- `job_queues.refresh_expiring_offline_tokens` / `job_connections.refresh_expiring_offline_tokens`
+
+Env equivalents: `SHOPIFY_MIGRATE_OFFLINE_TOKENS_JOB_QUEUE`, `SHOPIFY_MIGRATE_OFFLINE_TOKENS_JOB_CONNECTION`, `SHOPIFY_REFRESH_OFFLINE_TOKENS_JOB_QUEUE`, `SHOPIFY_REFRESH_OFFLINE_TOKENS_JOB_CONNECTION`.
+
+CLI overrides: `--queue=` / `--connection=` on both Artisan commands. Without these, behaviour is unchanged (app default queue).
+
+See [[Expiring Offline Access Tokens]] for examples, including scheduled jobs.
+
 ## v27.0.0 => v27.0.1
 
 This patch releases addresses a couple of issues in regards to the recent token migration work that was released in v27:
