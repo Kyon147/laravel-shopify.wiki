@@ -1,5 +1,28 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v27.1.3 => v27.2.0
+
+No breaking changes. Embedded app loads are now faster, as the package uses the `id_token` Shopify adds to the first load instead of redirecting through `/authenticate/token` to get a session token. This removes an extra round trip and helps LCP.
+
+The `id_token` is only used on GET and HEAD requests with a valid Shopify `hmac`, and goes through the same checks as any other session token. The `Authorization: Bearer` header and `token` input still take priority.
+
+One small change: an AJAX, JSON or API request with a signed but expired `id_token` now returns a `403` instead of a `400` or redirect.
+
+## v27.1.2 => v27.1.3 (also v26.1.0 => v26.1.1 and v25.2.0 => v25.2.1)
+
+**Important:** This is a security release. All users should upgrade. See [GHSA-vj26-42vf-4x4v](https://github.com/Kyon147/laravel-shopify/security/advisories/GHSA-vj26-42vf-4x4v).
+
+There are no migrations or new dependencies, but there are some behaviour changes, so please test your upgrade locally beforehand:
+
+* Routes using `verify.shopify` now always require a valid session token, in both SPA and MPA apps. A `shop` param or Laravel session on its own will no longer log a store in.
+* POST and other non-GET requests without a session token now return a `400` instead of redirecting. Browser GET requests still redirect to the token page as before.
+* Requests where `shop`, `shopDomain`, `X-Shop-Domain`, the Referer or a route param don't match the session token's shop now return a `403`.
+* Use `$request->user()` in your controllers to get the shop, not the `shop` param from the request.
+* Custom routes using the `BillingController` trait now require an authenticated shop.
+* The billing callback now checks the charge with Shopify before activating a plan, which adds one extra API call. If you create charges in your own billing flow, they need to use the same return URL and terms as `ChargeHelper::details()`.
+
+The fix has been backported as v26.1.1 and v25.2.1 for apps that can't move to v27 yet. Versions below v25 will not be patched.
+
 ## v27.0.x => v27.1.0
 
 No breaking changes. Offline-token migrate and refresh batch commands can now target a specific queue and connection (same pattern as webhooks / scripttags / after_authenticate).
