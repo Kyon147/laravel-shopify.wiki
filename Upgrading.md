@@ -1,5 +1,72 @@
 *Please refer to the [[Changelog]] doc as well.*.
 
+## v27.x => v28.0.0
+
+**Important:** This is a major release because the script tag classes have been removed. Since October 1, 2026, Shopify no longer lets apps create or update script tags, so the package no longer installs them.
+
+**Do you need to do anything?** If your `scripttags` config was empty (the default), and you don't refer to any of the classes below in your own code, there's nothing to change apart from bumping the version. Otherwise, read on.
+
+### Removed classes and methods
+
+These have been removed:
+
+* `Osiset\ShopifyApp\Actions\DispatchScripts`
+* `Osiset\ShopifyApp\Actions\CreateScripts`
+* `Osiset\ShopifyApp\Messaging\Jobs\ScripttagInstaller`
+* `createScriptTag()` on `Osiset\ShopifyApp\Contracts\ApiHelper` and `Osiset\ShopifyApp\Services\ApiHelper`
+
+Remove any imports, bindings, mocks or calls to them. Calls to `createScriptTag()` were already failing, because Shopify rejects them. `getScriptTags()` and `deleteScriptTag()` are still available.
+
+If you have your own `ApiHelper` implementation, you can delete your `createScriptTag()` method. Leaving it in won't cause an error.
+
+### `AuthenticateShop` constructor
+
+`AuthenticateShop` no longer takes a `DispatchScripts` argument. If you bind or extend it yourself, remove that argument:
+
+```php
+// Before
+new AuthenticateShop($apiHelper, $installShop, $dispatchScripts, $dispatchWebhooks, $afterAuthorize);
+
+// After
+new AuthenticateShop($apiHelper, $installShop, $dispatchWebhooks, $afterAuthorize);
+```
+
+### Config
+
+If you've published `config/shopify-app.php`, you can remove these keys. They're ignored if you leave them in.
+
+* `scripttags`
+* `job_queues.scripttags` and `job_connections.scripttags`
+* `theme_support.unacceptable_levels`
+
+The `SCRIPTTAGS_JOB_QUEUE`, `SCRIPTTAGS_JOB_CONNECTION` and any `SHOPIFY_SCRIPTTAG_*` env variables are no longer used either.
+
+Theme support is still checked on install and saved to `theme_support_level` on the shop, in case you use it.
+
+### Removing existing script tags
+
+Script tags your app has already installed keep running until they're removed. You can remove them from a shop with the new command:
+
+```bash
+php artisan shopify-app:remove-script-tag example.myshopify.com            # remove all of the app's script tags
+php artisan shopify-app:remove-script-tag example.myshopify.com --id=123   # remove one script tag
+php artisan shopify-app:remove-script-tag example.myshopify.com --dry-run  # list them without deleting
+```
+
+The command only sees script tags created by your app. It returns a non-zero exit code if the shop or the `--id` isn't found, or if any delete fails. It works on one shop at a time, so to clean up every shop, run it in a loop, for example from `php artisan tinker`:
+
+```php
+$model = config('auth.providers.users.model');
+
+$model::query()->each(function ($shop) {
+    Artisan::call('shopify-app:remove-script-tag', ['domain' => $shop->getDomain()->toNative()]);
+});
+```
+
+To replace your script tags, use a [theme app extension](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions).
+
+**Staying on v27 for now?** Set `'scripttags' => []` in `config/shopify-app.php` to stop the package trying to install script tags. On the sync queue, a failed script tag install can stop the rest of the install from running.
+
 ## v27.1.3 => v27.2.0
 
 No breaking changes. Embedded app loads are now faster, as the package uses the `id_token` Shopify adds to the first load instead of redirecting through `/authenticate/token` to get a session token. This removes an extra round trip and helps LCP.
